@@ -14,6 +14,39 @@
     </div>
   </header>
 
+  <div class="filter-bar">
+    <%= form_with url: documents_path, method: :get, local: true, class: "filter-bar__form" do |form| %>
+      <%= form.label :scope, "Alcance:", class: "filter-bar__label" %>
+      <%= form.select :scope,
+            options_for_select([["Todos los documentos", ""], ["Mis documentos", "mine"]], params[:scope]),
+            {},
+            class: "filter-bar__select" %>
+
+      <%= form.label :visibility, "Visibilidad:", class: "filter-bar__label" %>
+      <%= form.select :visibility,
+            options_for_select(
+              [["Todas", ""]] + Document.visibilities.keys.map { |k| [document_visibility_label(k), k] },
+              params[:visibility]
+            ),
+            {},
+            class: "filter-bar__select" %>
+
+      <%= form.label :category, "Categoría:", class: "filter-bar__label" %>
+      <%= form.select :category,
+            options_for_select(
+              [["Todas", ""]] + Document.categories.keys.map { |k| [k.humanize, k] },
+              params[:category]
+            ),
+            {},
+            class: "filter-bar__select" %>
+
+      <%= form.submit "Filtrar", class: "btn btn--primary btn--sm" %>
+      <% if params[:scope].present? || params[:visibility].present? || params[:category].present? %>
+        <%= link_to "Limpiar", documents_path, class: "btn btn--ghost btn--sm" %>
+      <% end %>
+    <% end %>
+  </div>
+
   <div class="table-card">
     <div class="table-scroll">
       <table class="data-table">
@@ -23,6 +56,8 @@
             <th>Asociado a</th>
             <th>Categoría</th>
             <th>Estado</th>
+            <th>Visibilidad</th>
+            <th>Propietario</th>
             <th class="data-table__th--center">Acciones</th>
           </tr>
         </thead>
@@ -55,14 +90,29 @@
                   <% end %>
                 </td>
 
+                <td>
+                  <span class="badge <%= document_visibility_badge_class(document.visibility) %>">
+                    <%= document_visibility_label(document.visibility) %>
+                  </span>
+                </td>
+
+                <td>
+                  <%= document.user&.display_name || "Sistema" %>
+                </td>
+
                 <td class="data-table__td--center">
                   <div class="data-table__actions">
                     <%= link_to "Ver Detalle", document_path(document),
                           class: "action-link action-link--view" %>
 
+                    <% if document.editable_by?(current_user) %>
+                      <%= link_to "Editar", edit_document_path(document),
+                            class: "action-link action-link--edit" %>
+                    <% end %>
+
                     <% if document.file.attached? %>
                       <%= link_to "Descargar",
-                            rails_blob_path(document.file, disposition: "attachment"),
+                            download_document_path(document, disposition: "attachment"),
                             class: "action-link action-link--edit" %>
                     <% else %>
                       <span class="badge badge--danger">Sin archivo</span>
@@ -73,7 +123,7 @@
             <% end %>
           <% else %>
             <tr>
-              <td colspan="5" class="data-table__empty">
+              <td colspan="7" class="data-table__empty">
                 No hay documentos registrados en el repositorio.
               </td>
             </tr>

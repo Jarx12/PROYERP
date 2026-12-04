@@ -3,7 +3,7 @@
 <!-- Hero público -->
 <section class="pub-hero">
   <div class="pub-hero__inner">
-    <span class="hero__badge">Portafolio</span>
+    <span class="ww-eyebrow">03 // PORTAFOLIO</span>
     <h1 class="pub-hero__title">Nuestros Proyectos</h1>
     <p class="pub-hero__text">
       Una selección de implementaciones de infraestructura...
@@ -12,13 +12,13 @@
 </section>
 
 <!-- Grid de proyectos (dinámico) -->
-<section class="pub-section">
-  <div class="pub-section__inner">
+<section class="ww-section ww-section--light" data-controller="reveal">
+  <div class="ww-section__inner">
 
     <% if @proyectos.any? %>
       <div class="projects-grid">
         <% @proyectos.each do |proyecto| %>
-          <article class="project-card">
+          <article class="project-card ww-reveal" data-reveal-target="item">
             <% if proyecto.cover_image.attached? %>
               <div class="project-card__media">
                 <%= image_tag rails_blob_path(proyecto.cover_image),
@@ -74,16 +74,14 @@
         <% end %>
       </div>
     <% else %>
-      <!-- Estado vacío: cuando aún no hay proyectos registrados -->
-      <div class="data-table__empty" style="padding: 60px 20px;">
-        <p style="font-size: 18px; margin-bottom: 10px;">
-          🚧 Pronto estaremos publicando nuestros proyectos destacados.
+      <div class="ww-empty-state">
+        <p class="ww-empty-state__title">
+          Pronto estaremos publicando nuestros proyectos destacados
         </p>
-        <p style="font-size: 14px; color: var(--color-text-muted);">
-          Mientras tanto, puedes
-          <%= link_to "contactarnos", contactanos_path, class: "link-inline" %>
-          para conocer más sobre nuestro trabajo.
+        <p class="ww-empty-state__text">
+          Mientras tanto, puedes contactarnos para conocer más sobre nuestro trabajo.
         </p>
+        <%= link_to "Contáctanos →", contactanos_path, class: "ww-btn ww-btn--primary" %>
       </div>
     <% end %>
 
@@ -91,13 +89,17 @@
 </section>
 
 <!-- CTA final -->
-<section class="pub-section pub-section--alt">
-  <div class="pub-section__inner" style="text-align: center;">
-    <h2 class="pub-section__title">¿Tienes un proyecto en mente?</h2>
-    <p class="pub-section__text" style="max-width: 600px; margin: 0 auto 25px;">
-      Conversemos sobre cómo podemos ayudarte a garantizar la continuidad
-      operativa de tu empresa.
-    </p>
-    <%= link_to "Contáctanos", contactanos_path, class: "btn btn--primary btn--lg" %>
+<section class="ww-cta-band">
+  <div class="ww-cta-band__inner">
+    <div>
+      <span class="ww-eyebrow">NUEVA INFRAESTRUCTURA</span>
+      <h2 class="ww-cta-band__title">¿Tienes un proyecto en mente?</h2>
+      <p class="ww-cta-band__text">
+        Conversemos sobre cómo podemos ayudarte a garantizar la continuidad operativa de tu empresa.
+      </p>
+    </div>
+    <div>
+      <%= link_to "Contáctanos →", contactanos_path, class: "ww-btn ww-btn--primary" %>
+    </div>
   </div>
 </section>

@@ -7,7 +7,8 @@ class ApplicationController < ActionController::Base
   private
 
   def public_layout?
-    controller_name == "pages" && %w[home about soluciones contactanos proyectos].include?(action_name)
+    (controller_name == "pages" && %w[home about soluciones contactanos proyectos].include?(action_name)) ||
+      (controller_name == "contact_messages" && action_name == "create")
   end
 
   def current_user

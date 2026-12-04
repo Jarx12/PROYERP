@@ -3,25 +3,45 @@
     <div>
       <span class="footer__brand">PROYERE<span>CA</span></span>
       <p class="footer__tagline">
-        Telecomunicaciones y redes empresariales.
+        Infraestructura de telecomunicaciones, fibra óptica y obras civiles diseñadas para garantizar la continuidad operativa de empresas en el oriente del país.
       </p>
     </div>
+
     <div>
-      <p class="footer__heading">Acceso Rápido</p>
+      <p class="footer__heading">Navegación</p>
       <ul class="footer__list">
+        <li><%= link_to "Inicio", root_path %></li>
         <li><%= link_to "Quiénes Somos", about_path %></li>
         <li><%= link_to "Soluciones", soluciones_path %></li>
         <li><%= link_to "Proyectos", proyectos_path %></li>
         <li><%= link_to "Contacto", contactanos_path %></li>
-        <li><%= link_to "Intranet", logged_in? ? dashboard_root_path : login_path %></li>
       </ul>
     </div>
+
     <div>
-      <p class="footer__heading">Contacto</p>
-      <p class="footer__contact">gerencia@proyereca.com</p>
+      <p class="footer__heading">Verticales B2B</p>
+      <ul class="footer__list">
+        <li><%= link_to "Fibra Óptica", soluciones_path %></li>
+        <li><%= link_to "Radioenlaces", soluciones_path %></li>
+        <li><%= link_to "Telefonía Corporativa", soluciones_path %></li>
+        <li><%= link_to "Redes Empresariales", soluciones_path %></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer__heading">Contacto Directo</p>
+      <p class="footer__contact">
+        <a href="mailto:gerencia@proyereca.com">gerencia@proyereca.com</a>
+      </p>
+      <p class="footer__contact">Maturín, Estado Monagas, Venezuela</p>
+      <p class="footer__contact" style="margin-top: 14px;">
+        <%= link_to "Acceso Intranet →", logged_in? ? dashboard_root_path : login_path %>
+      </p>
     </div>
   </div>
+
   <div class="footer__bottom">
-    &copy; <%= Time.current.year %> Proyectos y Representaciones Oriente C.A. - Todos los derechos reservados.
+    <span>&copy; <%= Time.current.year %> Proyectos y Representaciones Oriente C.A. — Todos los derechos reservados.</span>
+    <span>TELECOMUNICACIONES · OBRAS CIVILES · B2B</span>
   </div>
 </footer>

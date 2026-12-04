@@ -54,6 +54,28 @@
     </div>
   </div>
 
+  <!-- Visibilidad / Acceso -->
+  <div class="form-row">
+    <div class="form-col">
+      <%= form.label :visibility, "Visibilidad / Acceso", class: "form-label" %>
+      <% if document.can_change_visibility?(current_user) %>
+        <%= form.select :visibility,
+              document_visibility_options,
+              {},
+              class: "form-select" %>
+      <% else %>
+        <div>
+          <span class="badge <%= document_visibility_badge_class(document.visibility) %>">
+            <%= document_visibility_label(document.visibility) %>
+          </span>
+        </div>
+        <span class="form-hint">
+          Solo el propietario o un administrador puede cambiar la visibilidad del documento.
+        </span>
+      <% end %>
+    </div>
+  </div>
+
   <!-- Dropzone de archivo -->
   <div class="form-dropzone">
     <%= form.label :file, "📁 Seleccionar Archivo Físico", class: "form-dropzone__label" %>

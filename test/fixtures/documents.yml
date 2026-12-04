@@ -4,9 +4,13 @@ one:
   title: Contrato de trabajo de Juan Pérez
   category: 0
   status: 1
+  visibility: 1
   employee: one
+  user: superuser
 
 two:
   title: Factura de proveedor
   category: 1
   status: 2
+  visibility: 1
+  user: superuser

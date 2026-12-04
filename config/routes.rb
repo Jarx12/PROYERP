@@ -20,7 +20,12 @@ Rails.application.routes.draw do
   resources :projects, except: [ :index, :show ]
   resources :vehicles
   resources :vehicle_categories, except: [ :index, :show ]
-  resources :documents
+  resources :documents do
+    member do
+      get :download
+    end
+  end
+  resources :contact_messages, only: [ :index, :show, :create, :update, :destroy ]
   resources :transaction_categories, except: [ :index, :show ]
   resources :bank_accounts, except: [ :index, :show ]
   resources :financial_transactions, only: %w[index show new create destroy] do

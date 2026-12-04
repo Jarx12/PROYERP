@@ -3,6 +3,7 @@ class User < ApplicationRecord
 
   belongs_to :employee, optional: true
   has_many :permissions, dependent: :destroy
+  has_many :documents, dependent: :nullify
 
   # Roles informativos del ERP. El acceso real al sistema lo define
   # `superuser` junto con los permisos por módulo.

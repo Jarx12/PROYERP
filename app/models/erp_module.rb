@@ -25,6 +25,9 @@ class ErpModule
     Definition.new(key: "documents", label: "Documentos", icon: "📁",
                    controllers: %w[ documents ], nav_path: :documents_path, grantable: true),
 
+    Definition.new(key: "contact_messages", label: "Mensajes", icon: "✉️",
+                   controllers: %w[ contact_messages ], nav_path: :contact_messages_path, grantable: true),
+
     Definition.new(key: "finance", label: "Finanzas", icon: "📊",
                    controllers: %w[ financial_transactions ], nav_path: :financial_transactions_path, grantable: true),
 

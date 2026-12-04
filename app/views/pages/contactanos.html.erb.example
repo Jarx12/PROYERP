@@ -3,59 +3,75 @@
 <!-- Hero público -->
 <section class="pub-hero">
   <div class="pub-hero__inner">
-    <span class="hero__badge">Contacto</span>
+    <span class="ww-eyebrow">04 // CONTACTO</span>
     <h1 class="pub-hero__title">Contáctanos</h1>
     <p class="pub-hero__text">
-      Cuéntanos sobre tu proyecto y un especialista se pondrá en contacto
-      contigo en menos de 24 horas.
+      Cuéntanos sobre tu proyecto y un especialista se pondrá en contacto contigo en menos de 24 horas.
     </p>
   </div>
 </section>
 
 <!-- Grid de contacto -->
-<section class="pub-section">
-  <div class="pub-section__inner">
+<section class="ww-section ww-section--alt">
+  <div class="ww-section__inner">
     <div class="contact-grid">
 
-      <!-- Información de contacto -->
-      <div>
-        <h2 class="pub-section__title">Información de Contacto</h2>
+      <!-- Panel oscuro de información -->
+      <aside class="ww-contact-panel">
+        <span class="ww-eyebrow">CANALES DIRECTOS</span>
+        <h2 class="ww-contact-panel__title">Información de Contacto</h2>
+        <p class="ww-contact-panel__sub">
+          Atención corporativa B2B para levantamientos técnicos, cotizaciones y soporte especializado.
+        </p>
 
-        <div class="contact-info__item">
-          <div class="contact-info__label">Correo Electrónico</div>
-          <div class="contact-info__value">
+        <div class="ww-contact-item">
+          <div class="ww-contact-item__label">Correo Electrónico</div>
+          <div class="ww-contact-item__value">
             <a href="mailto:test@erp.com">test@erp.com</a>
           </div>
         </div>
 
-        <div class="contact-info__item">
-          <div class="contact-info__label">Teléfono</div>
-          <div class="contact-info__value">
-            <a href="tel:+584120000000">+1 123-123-123</a>
+        <div class="ww-contact-item">
+          <div class="ww-contact-item__label">Teléfono</div>
+          <div class="ww-contact-item__value">
+            <a href="tel:+1123123123">+1 123-123-123</a>
           </div>
         </div>
 
-        <div class="contact-info__item">
-          <div class="contact-info__label">Dirección</div>
-          <div class="contact-info__value">
+        <div class="ww-contact-item">
+          <div class="ww-contact-item__label">Dirección</div>
+          <div class="ww-contact-item__value">
             San Francisco
           </div>
         </div>
 
-        <div class="contact-info__item">
-          <div class="contact-info__label">Horario de Atención</div>
-          <div class="contact-info__value">
+        <div class="ww-contact-item">
+          <div class="ww-contact-item__label">Horario de Atención</div>
+          <div class="ww-contact-item__value">
             Lunes a Viernes · 8:00 AM – 5:00 PM
           </div>
         </div>
-      </div>
+      </aside>
 
       <!-- Formulario -->
-      <div class="form-card">
-        <h2 class="pub-section__title" style="font-size: 22px;">Envíanos un mensaje</h2>
+      <div class="ww-form-card">
+        <span class="ww-eyebrow ww-eyebrow--dark">SOLICITUD TÉCNICA</span>
+        <h2 class="ww-section__title" style="font-size: 26px; margin-bottom: 22px;">Envíanos un mensaje</h2>
 
-        <%# Formulario de contacto %>
-        <%= form_with(url: "#", local: false) do |f| %>
+        <% contact_message = @contact_message || ContactMessage.new %>
+        <%= form_with(model: contact_message, url: contact_messages_path, local: true) do |f| %>
+          <% if contact_message.errors.any? %>
+            <div class="form-alert form-alert--danger" style="margin-bottom: 20px;">
+              <h3 class="form-alert__title">
+                <%= pluralize(contact_message.errors.count, "error") %> impiden enviar tu mensaje:
+              </h3>
+              <ul class="form-alert__list">
+                <% contact_message.errors.full_messages.each do |msg| %>
+                  <li><%= msg %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
           <div class="form-row">
             <div class="form-col">
               <%= f.label :name, "Nombre completo", class: "form-label form-label--required" %>
@@ -97,7 +113,7 @@
           </div>
 
           <div class="form-actions" style="justify-content: flex-start;">
-            <%= f.submit "Enviar Mensaje", class: "btn btn--primary btn--lg" %>
+            <%= f.submit "Enviar Mensaje", class: "ww-btn ww-btn--primary" %>
           </div>
         <% end %>
       </div>

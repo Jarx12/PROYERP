@@ -3,41 +3,57 @@
 <!-- Hero público -->
 <section class="pub-hero">
   <div class="pub-hero__inner">
-    <span class="hero__badge">Nuestra Empresa</span>
+    <span class="ww-eyebrow">01 // NUESTRA EMPRESA</span>
     <h1 class="pub-hero__title">Quiénes Somos</h1>
     <p class="pub-hero__text">
-      Más de 7 años construyendo infraestructura de telecomunicaciones
-      confiable para empresas del oriente de Venezuela.
+      Más de 7 años construyendo infraestructura de telecomunicaciones confiable.
     </p>
   </div>
 </section>
 
 <!-- Historia -->
-<section class="pub-section">
-  <div class="pub-section__inner">
-    <h2 class="pub-section__title">Nuestra Historia</h2>
-    <p class="pub-section__text">
-      Somos una organización orientada...
-    </p>
-    <p class="pub-section__text">
-      Nuestros servicios...
-    </p>
+<section class="ww-section ww-section--light" data-controller="reveal">
+  <div class="ww-section__inner">
+    <div class="ww-split">
+      <div class="ww-split__body ww-reveal" data-reveal-target="item">
+        <span class="ww-eyebrow ww-eyebrow--dark">TRAYECTORIA Y PROPÓSITO</span>
+        <h2 class="ww-section__title">Nuestra Historia</h2>
+        <p>
+          Somos una organización orientada...
+        </p>
+        <p>
+          Nuestros servicios...
+        </p>
+      </div>
+
+      <div class="ww-media-frame ww-reveal" data-reveal-target="item">
+        <%= safe_image_tag "imagen3.jpg", alt: "Equipos e infraestructura técnica", class: "carousel-image" %>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Misión y Visión -->
-<section class="pub-section pub-section--alt">
-  <div class="pub-section__inner">
-    <div class="about__stats">
-      <div class="about__stat">
-        <p class="about__stat-value">Misión</p>
-        <p class="about__stat-label">
+<section class="ww-section ww-section--dark" data-controller="reveal">
+  <div class="ww-section__inner">
+    <div class="ww-section__header--stacked">
+      <span class="ww-eyebrow">DIRECCIÓN ESTRATÉGICA</span>
+      <h2 class="ww-section__title" style="color: #ffffff;">Misión y Visión</h2>
+    </div>
+
+    <div class="ww-hairline-grid ww-hairline-grid--dark">
+      <div class="ww-dark-card ww-reveal" data-reveal-target="item">
+        <span class="ww-dark-card__num">01 / MISIÓN</span>
+        <h3 class="ww-dark-card__title">Misión</h3>
+        <p class="ww-dark-card__text">
           Garantizar...
         </p>
       </div>
-      <div class="about__stat">
-        <p class="about__stat-value">Visión</p>
-        <p class="about__stat-label">
+
+      <div class="ww-dark-card ww-reveal" data-reveal-target="item">
+        <span class="ww-dark-card__num">02 / VISIÓN</span>
+        <h3 class="ww-dark-card__title">Visión</h3>
+        <p class="ww-dark-card__text">
           Ser...
         </p>
       </div>
@@ -46,34 +62,82 @@
 </section>
 
 <!-- Valores -->
-<section class="pub-section">
-  <div class="pub-section__inner">
-    <h2 class="pub-section__title">Nuestros Valores</h2>
+<section class="ww-section ww-section--alt" data-controller="reveal">
+  <div class="ww-section__inner">
+    <div class="ww-section__header--stacked">
+      <span class="ww-eyebrow ww-eyebrow--dark">CULTURA DE INGENIERÍA</span>
+      <h2 class="ww-section__title">Nuestros Valores</h2>
+    </div>
 
-    <div class="modules__grid">
-      <div class="module-card">
-        <div class="module-card__icon module-card__icon--blue">🤝</div>
-        <h3 class="module-card__title">Compromiso</h3>
-        <p class="module-card__text">
-          Nos involucramos...
-        </p>
-      </div>
+    <div class="ww-hairline-grid ww-hairline-grid--3">
+      <article class="ww-service-card ww-reveal" data-reveal-target="item">
+        <div>
+          <div class="ww-service-card__top">
+            <span class="ww-service-card__index">01 / VALOR</span>
+            <div class="ww-service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="ww-service-card__title" style="margin-top: 20px;">Compromiso</h3>
+          <p class="ww-service-card__text">
+            Nos involucramos...
+          </p>
+        </div>
+      </article>
 
-      <div class="module-card">
-        <div class="module-card__icon module-card__icon--teal">⚙️</div>
-        <h3 class="module-card__title">Precisión Técnica</h3>
-        <p class="module-card__text">
-          Ingeniería rigurosa...
-        </p>
-      </div>
+      <article class="ww-service-card ww-reveal" data-reveal-target="item">
+        <div>
+          <div class="ww-service-card__top">
+            <span class="ww-service-card__index">02 / VALOR</span>
+            <div class="ww-service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="ww-service-card__title" style="margin-top: 20px;">Precisión Técnica</h3>
+          <p class="ww-service-card__text">
+            Ingeniería rigurosa...
+          </p>
+        </div>
+      </article>
 
-      <div class="module-card">
-        <div class="module-card__icon module-card__icon--orange">⚡</div>
-        <h3 class="module-card__title">Respuesta Rápida</h3>
-        <p class="module-card__text">
-          Soporte técnico...
-        </p>
-      </div>
+      <article class="ww-service-card ww-reveal" data-reveal-target="item">
+        <div>
+          <div class="ww-service-card__top">
+            <span class="ww-service-card__index">03 / VALOR</span>
+            <div class="ww-service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="ww-service-card__title" style="margin-top: 20px;">Respuesta Rápida</h3>
+          <p class="ww-service-card__text">
+            Soporte técnico...
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="ww-cta-band">
+  <div class="ww-cta-band__inner">
+    <div>
+      <span class="ww-eyebrow">EXPERIENCIA EN CAMPO</span>
+      <h2 class="ww-cta-band__title">Conoce las implementaciones que hemos ejecutado</h2>
+      <p class="ww-cta-band__text">
+        Explora nuestro portafolio de proyectos o solicita una reunión técnica.
+      </p>
+    </div>
+    <div class="ww-split__actions">
+      <%= link_to "Ver Proyectos", proyectos_path, class: "ww-btn ww-btn--outline-light" %>
+      <%= link_to "Contáctanos →", contactanos_path, class: "ww-btn ww-btn--primary" %>
     </div>
   </div>
 </section>

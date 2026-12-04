@@ -5,7 +5,15 @@
   <header class="page__header">
     <%= link_to "← Volver al repositorio", documents_path, class: "page__back" %>
     <div class="page__actions">
-      <%= link_to "📝 Editar Registro", edit_document_path(@document), class: "btn btn--warning" %>
+      <% if @document.editable_by?(current_user) %>
+        <%= link_to "📝 Editar Registro", edit_document_path(@document), class: "btn btn--warning" %>
+      <% end %>
+      <% if @document.deletable_by?(current_user) %>
+        <%= button_to "🗑️ Eliminar", document_path(@document),
+              method: :delete,
+              class: "btn btn--danger",
+              data: { turbo_confirm: "¿Eliminar este documento?" } %>
+      <% end %>
     </div>
   </header>
 
@@ -16,6 +24,9 @@
         <span class="badge badge--muted"><%= @document.category.humanize %></span>
         <span class="badge badge--<%= @document.status == "active" ? "success" : "warning" %>">
           <%= @document.status.humanize %>
+        </span>
+        <span class="badge <%= document_visibility_badge_class(@document.visibility) %>">
+          <%= document_visibility_label(@document.visibility) %>
         </span>
       </div>
 
@@ -54,6 +65,14 @@
         <span class="show-card__label">Estado:</span>
         <span class="show-card__value"><%= @document.status.humanize %></span>
       </div>
+      <div class="show-card__field">
+        <span class="show-card__label">Visibilidad:</span>
+        <span class="show-card__value"><%= document_visibility_label(@document.visibility) %></span>
+      </div>
+      <div class="show-card__field">
+        <span class="show-card__label">Propietario:</span>
+        <span class="show-card__value"><%= @document.user&.display_name || "Sistema" %></span>
+      </div>
     </div>
 
   </div>
@@ -74,11 +93,11 @@
 
       <div class="form-actions">
         <%= link_to "👁️ Ver en el navegador",
-              rails_blob_path(@document.file, disposition: "inline"),
+              download_document_path(@document, disposition: "inline"),
               target: "_blank",
               class: "btn btn--primary" %>
         <%= link_to "📥 Descargar archivo",
-              rails_blob_path(@document.file, disposition: "attachment"),
+              download_document_path(@document, disposition: "attachment"),
               class: "btn btn--success" %>
       </div>
     <% else %>

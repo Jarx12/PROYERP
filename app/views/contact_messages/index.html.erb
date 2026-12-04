@@ -1,0 +1,98 @@
+<% content_for :title, "Mensajes de Contacto" %>
+
+<div class="page page--wide">
+
+  <header class="page__header">
+    <div>
+      <h1 class="page__title">✉️ Mensajes de Contacto</h1>
+      <p class="page__subtitle">Consultas y solicitudes recibidas desde el formulario público de Contáctanos.</p>
+    </div>
+    <div class="page__actions">
+      <span class="badge <%= @unread_count.positive? ? "badge--warning" : "badge--muted" %>">
+        <%= @unread_count %> sin leer
+      </span>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <%= form_with url: contact_messages_path, method: :get, local: true, class: "filter-bar__form" do |form| %>
+      <%= form.label :status, "Estado:", class: "filter-bar__label" %>
+      <%= form.select :status,
+            options_for_select(
+              [["Todos", ""], ["Sin leer", "unread"], ["Leídos", "read"], ["Archivados", "archived"]],
+              params[:status]
+            ),
+            {},
+            class: "filter-bar__select" %>
+
+      <%= form.submit "Filtrar", class: "btn btn--primary btn--sm" %>
+      <% if params[:status].present? %>
+        <%= link_to "Limpiar", contact_messages_path, class: "btn btn--ghost btn--sm" %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Remitente</th>
+            <th>Correo / Teléfono</th>
+            <th>Asunto</th>
+            <th>Estado</th>
+            <th>Recibido</th>
+            <th class="data-table__th--center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if @contact_messages.any? %>
+            <% @contact_messages.each do |msg| %>
+              <% status_meta = contact_message_status_meta(msg.status) %>
+              <tr>
+                <td class="data-table__name"><%= msg.name %></td>
+
+                <td>
+                  <div><%= msg.email %></div>
+                  <% if msg.phone.present? %>
+                    <small style="color: var(--color-text-muted);"><%= msg.phone %></small>
+                  <% end %>
+                </td>
+
+                <td><%= msg.subject.presence || "Sin asunto" %></td>
+
+                <td>
+                  <span class="badge <%= status_meta[:badge] %>"><%= status_meta[:text] %></span>
+                </td>
+
+                <td><%= msg.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+
+                <td class="data-table__td--center">
+                  <div class="data-table__actions">
+                    <%= link_to "Ver", contact_message_path(msg), class: "action-link action-link--view" %>
+
+                    <% if can?("contact_messages", :write) %>
+                      <%= button_to "Eliminar", contact_message_path(msg),
+                            method: :delete,
+                            class: "action-link action-link--delete",
+                            style: "background: none; border: none; cursor: pointer; padding: 0; font: inherit;",
+                            data: { turbo_confirm: "¿Eliminar este mensaje?" } %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          <% else %>
+            <tr>
+              <td colspan="6" class="data-table__empty">
+                No hay mensajes de contacto registrados.
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <%= link_to "← Volver al Inicio", dashboard_root_path, class: "page__back" %>
+</div>

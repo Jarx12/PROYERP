@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_04_120100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_173015) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -56,6 +56,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_04_120100) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "contact_messages", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email", null: false
+    t.string "phone"
+    t.string "subject"
+    t.text "message", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_contact_messages_on_created_at"
+    t.index ["status"], name: "index_contact_messages_on_status"
+  end
+
   create_table "documents", force: :cascade do |t|
     t.string "title"
     t.integer "category"
@@ -63,7 +76,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_04_120100) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "employee_id"
+    t.integer "user_id"
+    t.integer "visibility", default: 1, null: false
     t.index ["employee_id"], name: "index_documents_on_employee_id"
+    t.index ["user_id"], name: "index_documents_on_user_id"
+    t.index ["visibility"], name: "index_documents_on_visibility"
   end
 
   create_table "employees", force: :cascade do |t|
@@ -233,6 +250,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_04_120100) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "documents", "employees"
+  add_foreign_key "documents", "users"
   add_foreign_key "employees", "positions"
   add_foreign_key "financial_transactions", "bank_accounts"
   add_foreign_key "financial_transactions", "employees"

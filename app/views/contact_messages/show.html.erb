@@ -1,0 +1,91 @@
+<% content_for :title, "Mensaje de #{@contact_message.name}" %>
+
+<% status_meta = contact_message_status_meta(@contact_message.status) %>
+
+<div class="page page--narrow">
+
+  <header class="page__header">
+    <%= link_to "← Volver a Mensajes", contact_messages_path, class: "page__back" %>
+    <div class="page__actions">
+      <a href="mailto:<%= @contact_message.email %>?subject=<%= ERB::Util.url_encode("Re: #{@contact_message.subject.presence || 'Contacto PROYERECA'}") %>"
+         class="btn btn--primary">
+        ↩ Responder por correo
+      </a>
+
+      <% if can?("contact_messages", :write) %>
+        <% unless @contact_message.archived? %>
+          <%= button_to "Archivar",
+                contact_message_path(@contact_message, contact_message: { status: "archived" }),
+                method: :patch,
+                class: "btn btn--ghost" %>
+        <% else %>
+          <%= button_to "Marcar como leído",
+                contact_message_path(@contact_message, contact_message: { status: "read" }),
+                method: :patch,
+                class: "btn btn--ghost" %>
+        <% end %>
+
+        <%= button_to "🗑️ Eliminar", contact_message_path(@contact_message),
+              method: :delete,
+              class: "btn btn--danger",
+              data: { turbo_confirm: "¿Eliminar este mensaje?" } %>
+      <% end %>
+    </div>
+  </header>
+
+  <div class="show-hero">
+    <div class="show-hero__main">
+      <div class="show-hero__tags">
+        <span class="badge <%= status_meta[:badge] %>"><%= status_meta[:text] %></span>
+        <% if @contact_message.subject.present? %>
+          <span class="badge badge--muted"><%= @contact_message.subject %></span>
+        <% end %>
+      </div>
+
+      <h1 class="show-hero__title"><%= @contact_message.name %></h1>
+      <p class="show-hero__desc">
+        Recibido el <%= @contact_message.created_at.strftime("%d/%m/%Y a las %H:%M") %>
+      </p>
+    </div>
+  </div>
+
+  <div class="show-grid">
+    <div class="show-card">
+      <h2 class="show-card__title">👤 Remitente</h2>
+      <div class="show-card__field">
+        <span class="show-card__label">Nombre:</span>
+        <span class="show-card__value"><%= @contact_message.name %></span>
+      </div>
+      <div class="show-card__field">
+        <span class="show-card__label">Correo:</span>
+        <span class="show-card__value">
+          <a href="mailto:<%= @contact_message.email %>"><%= @contact_message.email %></a>
+        </span>
+      </div>
+      <div class="show-card__field">
+        <span class="show-card__label">Teléfono:</span>
+        <span class="show-card__value"><%= @contact_message.phone.presence || "No indicado" %></span>
+      </div>
+    </div>
+
+    <div class="show-card">
+      <h2 class="show-card__title">📌 Detalles</h2>
+      <div class="show-card__field">
+        <span class="show-card__label">Asunto:</span>
+        <span class="show-card__value"><%= @contact_message.subject.presence || "Sin asunto" %></span>
+      </div>
+      <div class="show-card__field">
+        <span class="show-card__label">Estado:</span>
+        <span class="show-card__value"><%= status_meta[:text] %></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="show-card">
+    <h2 class="show-card__title">💬 Mensaje</h2>
+    <div style="line-height: 1.7; color: var(--color-text);">
+      <%= simple_format(@contact_message.message) %>
+    </div>
+  </div>
+
+</div>

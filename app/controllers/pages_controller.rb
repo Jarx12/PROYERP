@@ -11,6 +11,7 @@ class PagesController < ApplicationController
   end
 
   def contactanos
+    @contact_message = ContactMessage.new
   end
 
   def proyectos

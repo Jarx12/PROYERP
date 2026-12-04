@@ -7,11 +7,16 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <% if public_layout? %>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <% end %>
     <%= yield :page_styles %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="<%= public_layout? ? "public-body" : "erp-body" %>" style="margin: 0; padding: 0; background-color: #f7fafc;">
+  <body class="<%= public_layout? ? "public-body" : "erp-body" %>"<%= ' style="margin: 0; padding: 0; background-color: #f7fafc;"'.html_safe unless public_layout? %>>
     <% if public_layout? %>
       <%= render "layouts/public_header" %>
     <% else %>

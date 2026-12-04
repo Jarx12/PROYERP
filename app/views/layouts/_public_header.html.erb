@@ -1,20 +1,37 @@
-<header class="navbar public-navbar">
+<header class="navbar public-navbar" data-controller="public-nav">
   <div class="navbar__inner">
     <div class="navbar__logo public-navbar__logo">
       <%= link_to root_path, class: "public-navbar__brand", aria: { label: "Ir al inicio" } do %>
-        <%= safe_image_tag "LOGOP.png", alt: "PROYERP", class: "public-logo" %>
+        <%= safe_image_tag "LOGOP.png", alt: "PROYERECA", class: "public-logo" %>
       <% end %>
     </div>
 
-    <nav class="navbar__menu" aria-label="Navegación pública">
+    <button type="button"
+            class="ww-nav-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            data-public-nav-target="toggle"
+            data-action="click->public-nav#toggle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+
+    <nav class="navbar__menu" aria-label="Navegación pública" data-public-nav-target="menu">
       <%= link_to "Quiénes Somos", about_path,
-            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(about_path)}" %>
+            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(about_path)}",
+            data: { action: "click->public-nav#close" } %>
       <%= link_to "Soluciones", soluciones_path,
-            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(soluciones_path)}" %>
+            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(soluciones_path)}",
+            data: { action: "click->public-nav#close" } %>
       <%= link_to "Proyectos", proyectos_path,
-            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(proyectos_path)}" %>
+            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(proyectos_path)}",
+            data: { action: "click->public-nav#close" } %>
       <%= link_to "Contacto", contactanos_path,
-            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(contactanos_path)}" %>
+            class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(contactanos_path)}",
+            data: { action: "click->public-nav#close" } %>
       <%= link_to "Intranet →", logged_in? ? dashboard_root_path : login_path,
             class: "navbar__cta public-navbar__cta" %>
     </nav>

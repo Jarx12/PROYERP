@@ -111,6 +111,25 @@
       </div>
     <% end %>
 
+    <!-- Mensajes de Contacto -->
+    <% if can?("contact_messages") %>
+      <div class="dashboard-card dashboard-card--blue">
+        <div>
+          <div class="dashboard-card__header">
+            <h2 class="dashboard-card__title">✉️ Mensajes</h2>
+            <span class="dashboard-card__badge dashboard-card__badge--blue">Contáctanos</span>
+          </div>
+          <p class="dashboard-card__value"><%= @unread_contact_messages %></p>
+          <p class="dashboard-card__caption">
+            Mensajes sin leer (<%= @total_contact_messages %> en total).
+          </p>
+        </div>
+        <%= link_to contact_messages_path, class: "dashboard-card__link dashboard-card__link--blue" do %>
+          Ver Mensajes <span>→</span>
+        <% end %>
+      </div>
+    <% end %>
+
   </div>
 
   <% unless current_user.superuser? || current_user.readable_modules.any? %>
