@@ -2,9 +2,15 @@ class ApplicationController < ActionController::Base
   include Authorization
 
   before_action :require_login
-  helper_method :current_user, :logged_in?, :public_layout?
+  helper_method :current_user, :logged_in?, :public_layout?, :current_brochure
 
   private
+
+  def current_brochure
+    return @current_brochure if defined?(@current_brochure)
+
+    @current_brochure = Brochure.current
+  end
 
   def public_layout?
     (controller_name == "pages" && %w[home about soluciones contactanos proyectos].include?(action_name)) ||

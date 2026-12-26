@@ -43,3 +43,6 @@ app/views/pages/soluciones.html.erb
 
 # Ignore Windows Zone.Identifier alternate data streams.
 *:Zone.Identifier
+
+#Ignore AI Agent Rules
+.agent/rules

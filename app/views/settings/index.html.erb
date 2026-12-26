@@ -1,6 +1,6 @@
 <% content_for :title, "Configuración del Sistema" %>
 
-<div class="page page--wide">
+<div class="page page--wide" data-initial-tab="<%= @active_tab %>">
 
   <header class="page__header">
     <div>
@@ -13,6 +13,7 @@
   <div class="tabs" role="tablist">
     <button type="button" class="tab-link is-active" data-tab-target="tab-inventario">📦 Inventario</button>
     <button type="button" class="tab-link"           data-tab-target="tab-proyectos">📁 Proyectos</button>
+    <button type="button" class="tab-link"           data-tab-target="tab-brochure">📄 Brochure</button>
     <button type="button" class="tab-link"           data-tab-target="tab-rrhh">👨‍💼 RRHH</button>
     <button type="button" class="tab-link"           data-tab-target="tab-vehiculos">🚗 Vehículos</button>
     <button type="button" class="tab-link"           data-tab-target="tab-finanzas">📊 Finanzas</button>
@@ -144,6 +145,163 @@
           <%= link_to "Crear el primer proyecto", new_project_path, class: "link-inline" %>.
         </div>
       <% end %>
+    </div>
+  </div>
+
+  <!-- ===================== Brochure ===================== -->
+  <div id="tab-brochure" class="tab-content">
+    <% brochure_record = @brochure || @current_brochure || Brochure.new(title: "Brochure Corporativo") %>
+    <% brochure_published = @current_brochure&.file&.attached? %>
+
+    <div class="settings-card settings-card--brochure">
+      <div class="settings-card__header">
+        <div>
+          <h2 class="settings-card__title">📄 Brochure Corporativo</h2>
+          <p class="settings-card__subtitle">
+            Publique el brochure en formato PDF para que los visitantes puedan verlo o descargarlo desde el sitio público.
+          </p>
+        </div>
+        <div class="settings-card__header-actions">
+          <% if brochure_published %>
+            <span class="badge badge--success">Publicado</span>
+          <% else %>
+            <span class="badge badge--muted">Sin publicar</span>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="brochure-erp-grid">
+        <!-- Estado actual -->
+        <section class="brochure-erp-panel" aria-label="Brochure publicado actualmente">
+          <h3 class="form-section-title">Archivo actual</h3>
+
+          <% if brochure_published %>
+            <div class="brochure-erp-file">
+              <div class="brochure-erp-file__icon" aria-hidden="true">PDF</div>
+              <div class="brochure-erp-file__meta">
+                <strong class="brochure-erp-file__title"><%= @current_brochure.title %></strong>
+                <% if @current_brochure.description.present? %>
+                  <p class="brochure-erp-file__desc"><%= @current_brochure.description %></p>
+                <% end %>
+                <dl class="brochure-erp-file__details">
+                  <div>
+                    <dt>Archivo</dt>
+                    <dd><%= @current_brochure.filename %></dd>
+                  </div>
+                  <div>
+                    <dt>Tamaño</dt>
+                    <dd><%= number_to_human_size(@current_brochure.file_size_bytes) %></dd>
+                  </div>
+                  <div>
+                    <dt>Actualizado</dt>
+                    <dd><%= @current_brochure.updated_at.strftime("%d/%m/%Y %H:%M") %></dd>
+                  </div>
+                  <% if @current_brochure.uploaded_by.present? %>
+                    <div>
+                      <dt>Subido por</dt>
+                      <dd><%= @current_brochure.uploaded_by.display_name %></dd>
+                    </div>
+                  <% end %>
+                </dl>
+              </div>
+            </div>
+
+            <div class="brochure-erp-actions">
+              <%= link_to "Ver PDF", brochure_path, target: "_blank", rel: "noopener", class: "btn btn--ghost btn--sm" %>
+              <%= link_to "Descargar PDF", download_brochure_path, class: "btn btn--subtle btn--sm" %>
+              <% if can?("settings", :write) %>
+                <%= button_to "Eliminar brochure", brochure_path,
+                      method: :delete,
+                      data: { turbo_confirm: "¿Eliminar el brochure corporativo publicado? Dejará de mostrarse en el sitio público." },
+                      class: "btn-inline-danger" %>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="brochure-erp-empty">
+              <div class="brochure-erp-empty__mark" aria-hidden="true">PDF</div>
+              <p class="brochure-erp-empty__title">Aún no hay un brochure publicado</p>
+              <p class="brochure-erp-empty__text">
+                Al subir un archivo PDF, el botón público para ver y descargar el brochure se activará automáticamente en el sitio web.
+              </p>
+            </div>
+          <% end %>
+        </section>
+
+        <!-- Formulario de carga / reemplazo -->
+        <section class="brochure-erp-panel" aria-label="Subir o actualizar brochure">
+          <h3 class="form-section-title">
+            <%= brochure_published ? "Reemplazar o editar brochure" : "Subir brochure PDF" %>
+          </h3>
+
+          <% if can?("settings", :write) %>
+            <%= form_with(model: brochure_record,
+                          url: brochure_path,
+                          method: (brochure_record.persisted? ? :patch : :post),
+                          html: { multipart: true }) do |form| %>
+              <% if brochure_record.errors.any? %>
+                <div class="form-alert form-alert--danger">
+                  <p class="form-alert__title">
+                    <%= pluralize(brochure_record.errors.count, "error") %> impiden guardar el brochure:
+                  </p>
+                  <ul class="form-alert__list">
+                    <% brochure_record.errors.each do |error| %>
+                      <li><%= error.full_message %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              <% end %>
+
+              <div class="form-group">
+                <%= form.label :title, "Título visible", class: "form-label form-label--required" %>
+                <%= form.text_field :title,
+                      class: "form-input",
+                      placeholder: "Brochure Corporativo PROYERECA",
+                      maxlength: 120,
+                      required: true %>
+              </div>
+
+              <div class="form-group">
+                <%= form.label :description, "Resumen breve (opcional)", class: "form-label" %>
+                <%= form.text_field :description,
+                      class: "form-input",
+                      placeholder: "Servicios de fibra óptica, radioenlaces y obras civiles",
+                      maxlength: 280 %>
+              </div>
+
+              <div class="form-dropzone brochure-dropzone"
+                   data-controller="brochure-upload"
+                   data-brochure-upload-target="dropzone"
+                   data-action="dragover->brochure-upload#dragover dragleave->brochure-upload#dragleave drop->brochure-upload#drop">
+                <%= form.label :file,
+                      (brochure_published ? "Nuevo archivo PDF (opcional si solo cambia el texto)" : "Seleccione o arrastre el archivo PDF"),
+                      class: "form-dropzone__label" %>
+                <span class="form-dropzone__hint">Solo archivos PDF · Máximo 25 MB</span>
+                <%= form.file_field :file,
+                      accept: "application/pdf,.pdf",
+                      required: !brochure_record.persisted?,
+                      class: "form-dropzone__input",
+                      data: {
+                        brochure_upload_target: "input",
+                        action: "change->brochure-upload#change"
+                      } %>
+                <p class="form-dropzone__status" data-brochure-upload-target="filename" hidden></p>
+              </div>
+
+              <div class="brochure-erp-submit">
+                <%= form.submit(brochure_published ? "Actualizar brochure" : "Publicar brochure",
+                      class: "btn btn--primary") %>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="brochure-erp-readonly">
+              <p>
+                Su cuenta tiene acceso de solo lectura en el módulo Configuración.
+                Para subir, reemplazar o eliminar el brochure corporativo se requiere permiso de escritura.
+              </p>
+            </div>
+          <% end %>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -291,12 +449,20 @@
       if (!tabs.length) return;
 
       tabs.forEach((btn) => {
+        if (btn.dataset.tabBound === "true") return;
+        btn.dataset.tabBound = "true";
         btn.addEventListener("click", () => activateTab(btn.dataset.tabTarget));
       });
 
-      const saved = localStorage.getItem(STORAGE_KEY) || "tab-inventario";
-      const target = document.getElementById(saved);
-      activateTab(target ? saved : "tab-inventario");
+      const pageEl = document.querySelector("[data-initial-tab]");
+      const explicitTab = pageEl?.dataset.initialTab?.trim();
+      const queryTab = new URLSearchParams(window.location.search).get("tab");
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      const candidate = [explicitTab, queryTab, saved, "tab-inventario"].find(
+        (id) => id && document.getElementById(id)
+      );
+      activateTab(candidate || "tab-inventario");
     }
 
     document.addEventListener("turbo:load", init);

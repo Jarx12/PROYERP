@@ -1,180 +1,172 @@
 <% content_for :title, "ERP" %>
 
-<!-- 1. HERO INDUSTRIAL -->
-<section class="ww-hero" data-controller="reveal">
-  <div class="ww-hero__inner">
-    <div class="ww-reveal" data-reveal-target="item">
-      <span class="ww-eyebrow">INFRAESTRUCTURA CRÍTICA · B2B</span>
-      <h1 class="ww-hero__title">
-        Servicios Civiles y de <span>Telecomunicaciones</span>
+<!-- 1. Hero diurno -->
+<section class="pr-hero">
+  <div class="pr-hero__inner">
+    <div class="pr-hero__copy">
+      <h1 class="pr-hero__title">
+        Servicios civiles y de telecomunicaciones
       </h1>
-      <p class="ww-hero__lead">
+      <p class="pr-hero__lead">
         Enlaces dedicados...
       </p>
-      <div class="ww-hero__actions">
-        <%= link_to contactanos_path, class: "ww-btn ww-btn--primary" do %>
-          Contáctanos
-          <span aria-hidden="true">→</span>
-        <% end %>
-        <%= link_to "Explorar Soluciones", soluciones_path, class: "ww-btn ww-btn--outline-light" %>
+      <div class="pr-hero__actions">
+        <%= link_to "Solicitar evaluación", contactanos_path, class: "pr-btn pr-btn--primary" %>
+        <%= link_to "Explorar soluciones", soluciones_path, class: "pr-btn pr-btn--outline" %>
       </div>
+
+      <%= render "shared/brochure_cta", variant: :hero %>
     </div>
 
-    <div class="ww-media-frame ww-reveal" data-reveal-target="item">
+    <figure class="pr-photo-frame pr-hero__media">
       <%= safe_image_tag "imagen1.jpg", alt: "Trabajo", class: "hero-image" %>
-    </div>
+      <figcaption class="pr-photo-frame__caption">
+        Equipo técnico en despliegue de campo.
+      </figcaption>
+    </figure>
   </div>
+</section>
 
-  <!-- TIRA DE MÉTRICAS -->
-  <div class="ww-metrics">
-    <div class="ww-metric">
-      <p class="ww-metric__value">+7 Años</p>
-      <p class="ww-metric__label">Años de Experiencia</p>
+<!-- 2. Franja de capacidades -->
+<section class="pr-ledger" aria-label="Capacidades principales">
+  <div class="pr-ledger__inner">
+    <div class="pr-ledger__item">
+      <p class="pr-ledger__value">+7 años</p>
+      <p class="pr-ledger__label">Años de experiencia</p>
     </div>
-    <div class="ww-metric">
-      <p class="ww-metric__value">4 Verticales</p>
-      <p class="ww-metric__label">Fibra · Radio · VoIP · Redes B2B</p>
+    <div class="pr-ledger__item">
+      <p class="pr-ledger__value">4 verticales</p>
+      <p class="pr-ledger__label">Fibra óptica, radioenlaces, telefonía IP y redes</p>
     </div>
-    <div class="ww-metric">
-      <p class="ww-metric__value">End-to-End</p>
-      <p class="ww-metric__label">Obra Civil + Ingeniería de Red</p>
+    <div class="pr-ledger__item">
+      <p class="pr-ledger__value">Integral</p>
+      <p class="pr-ledger__label">Obra civil e ingeniería de red</p>
     </div>
-    <div class="ww-metric">
-      <p class="ww-metric__value">Garantía</p>
-      <p class="ww-metric__label">Servicios respaldados</p>
+    <div class="pr-ledger__item">
+      <p class="pr-ledger__value">Soporte</p>
+      <p class="pr-ledger__label">Servicios respaldados</p>
     </div>
   </div>
 </section>
 
-<!-- 2. SOLUCIONES / VERTICALES (#modulos) -->
-<section id="modulos" class="ww-section ww-section--light" data-controller="reveal">
-  <div class="ww-section__inner">
-    <div class="ww-section__header">
+<!-- 3. Soluciones (#modulos) -->
+<section id="modulos" class="pr-section pr-section--paper">
+  <div class="pr-section__inner">
+    <div class="pr-section__header">
       <div>
-        <span class="ww-eyebrow ww-eyebrow--dark">01 // VERTICALES DE SERVICIO</span>
-        <h2 class="ww-section__title">Nuestros Servicios</h2>
-        <p class="ww-section__lead">
+        <h2 class="pr-section__title">Nuestros servicios</h2>
+        <p class="pr-section__lead">
           Telecomunicaciones...
         </p>
       </div>
       <div>
-        <%= link_to "Conoce más sobre nuestros servicios →", soluciones_path, class: "ww-btn ww-btn--outline-dark" %>
+        <%= link_to "Conoce más sobre nuestras soluciones", soluciones_path, class: "pr-btn pr-btn--outline" %>
       </div>
     </div>
 
-    <div class="ww-hairline-grid">
-      <article class="ww-service-card ww-reveal" data-reveal-target="item">
+    <div class="pr-grid">
+      <article class="pr-service-card">
         <div>
-          <div class="ww-service-card__top">
-            <span class="ww-service-card__index">01 / FIBRA ÓPTICA</span>
-            <div class="ww-service-card__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 12h4l3-7 4 14 3-7h6"/>
-                <circle cx="2" cy="12" r="1.5"/>
-                <circle cx="22" cy="12" r="1.5"/>
-              </svg>
-            </div>
+          <div class="pr-service-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h4l3-7 4 14 3-7h6"/>
+              <circle cx="2" cy="12" r="1.5"/>
+              <circle cx="22" cy="12" r="1.5"/>
+            </svg>
           </div>
-          <h3 class="ww-service-card__title" style="margin-top: 20px;">Fibra Óptica</h3>
-          <p class="ww-service-card__text">
+          <h3 class="pr-service-card__title">Fibra óptica</h3>
+          <p class="pr-service-card__text">
             Conectividad...
           </p>
         </div>
-        <div class="ww-spec-tags">
-          <span class="ww-spec-tag">ADSS / Aérea</span>
-          <span class="ww-spec-tag">Zanjado Civil</span>
-          <span class="ww-spec-tag">Enlaces Interurbanos</span>
-        </div>
+        <ul class="pr-spec-list">
+          <li>ADSS y tendido aéreo</li>
+          <li>Zanjado civil</li>
+          <li>Enlaces interurbanos</li>
+        </ul>
       </article>
 
-      <article class="ww-service-card ww-reveal" data-reveal-target="item">
+      <article class="pr-service-card">
         <div>
-          <div class="ww-service-card__top">
-            <span class="ww-service-card__index">02 / RADIOENLACES</span>
-            <div class="ww-service-card__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
-                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
-                <circle cx="12" cy="12" r="2"/>
-                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
-                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
-              </svg>
-            </div>
+          <div class="pr-service-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+              <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+              <circle cx="12" cy="12" r="2"/>
+              <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+              <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+            </svg>
           </div>
-          <h3 class="ww-service-card__title" style="margin-top: 20px;">Radioenlaces</h3>
-          <p class="ww-service-card__text">
+          <h3 class="pr-service-card__title">Radioenlaces</h3>
+          <p class="pr-service-card__text">
             Conectividad...
           </p>
         </div>
-        <div class="ww-spec-tags">
-          <span class="ww-spec-tag">Punto a Punto</span>
-          <span class="ww-spec-tag">Multipunto</span>
-          <span class="ww-spec-tag">Respaldo Última Milla</span>
-        </div>
+        <ul class="pr-spec-list">
+          <li>Punto a punto</li>
+          <li>Multipunto</li>
+          <li>Respaldo de última milla</li>
+        </ul>
       </article>
 
-      <article class="ww-service-card ww-reveal" data-reveal-target="item">
+      <article class="pr-service-card">
         <div>
-          <div class="ww-service-card__top">
-            <span class="ww-service-card__index">03 / TELEFONÍA IP</span>
-            <div class="ww-service-card__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </div>
+          <div class="pr-service-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
           </div>
-          <h3 class="ww-service-card__title" style="margin-top: 20px;">Telefonía Corporativa</h3>
-          <p class="ww-service-card__text">
+          <h3 class="pr-service-card__title">Telefonía corporativa</h3>
+          <p class="pr-service-card__text">
             Sistemas...
           </p>
         </div>
-        <div class="ww-spec-tags">
-          <span class="ww-spec-tag">Voz IP</span>
-          <span class="ww-spec-tag">Troncales SIP</span>
-          <span class="ww-spec-tag">Integración Multisede</span>
-        </div>
+        <ul class="pr-spec-list">
+          <li>Voz IP</li>
+          <li>Troncales SIP</li>
+          <li>Integración multisede</li>
+        </ul>
       </article>
 
-      <article class="ww-service-card ww-reveal" data-reveal-target="item">
+      <article class="pr-service-card">
         <div>
-          <div class="ww-service-card__top">
-            <span class="ww-service-card__index">04 / REDES B2B</span>
-            <div class="ww-service-card__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="6" rx="1"/>
-                <rect x="2" y="15" width="20" height="6" rx="1"/>
-                <line x1="6" y1="6" x2="6.01" y2="6"/>
-                <line x1="6" y1="18" x2="6.01" y2="18"/>
-                <line x1="12" y1="9" x2="12" y2="15"/>
-              </svg>
-            </div>
+          <div class="pr-service-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="6" rx="1"/>
+              <rect x="2" y="15" width="20" height="6" rx="1"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+              <line x1="12" y1="9" x2="12" y2="15"/>
+            </svg>
           </div>
-          <h3 class="ww-service-card__title" style="margin-top: 20px;">Redes Empresariales</h3>
-          <p class="ww-service-card__text">
+          <h3 class="pr-service-card__title">Redes empresariales</h3>
+          <p class="pr-service-card__text">
             Diseño...
           </p>
         </div>
-        <div class="ww-spec-tags">
-          <span class="ww-spec-tag">Cableado Estructurado</span>
-          <span class="ww-spec-tag">Wi-Fi Corporativo</span>
-          <span class="ww-spec-tag">Monitoreo 24/7</span>
-        </div>
+        <ul class="pr-spec-list">
+          <li>Cableado estructurado</li>
+          <li>Wi-Fi corporativo</li>
+          <li>Monitoreo continuo</li>
+        </ul>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 3. QUIÉNES SOMOS (#nosotros - Bloque Editorial Oscuro) -->
-<section id="nosotros" class="ww-section ww-section--dark" data-controller="reveal">
-  <div class="ww-section__inner">
-    <div class="ww-split">
-      <div class="ww-media-frame ww-reveal" data-reveal-target="item">
-        <%= safe_image_tag "imagen2.jpg", alt: "Equipo de Trabajo", class: "carousel-image" %>
-      </div>
+<!-- 4. Historia y equipo (#nosotros) -->
+<section id="nosotros" class="pr-section pr-section--navy">
+  <div class="pr-section__inner">
+    <div class="pr-split">
+      <figure class="pr-photo-frame">
+        <%= safe_image_tag "imagen2.jpg", alt: "Equipo de trabajo", class: "carousel-image" %>
+        <figcaption class="pr-photo-frame__caption">
+          Logística y despliegue de infraestructura.
+        </figcaption>
+      </figure>
 
-      <div class="ww-split__body ww-reveal" data-reveal-target="item">
-        <span class="ww-eyebrow">02 // QUIÉNES SOMOS</span>
-        <h2 class="ww-section__title" style="color: #ffffff;">Quiénes Somos</h2>
+      <div class="pr-split__body">
+        <h2 class="pr-section__title">Quiénes somos</h2>
         <p>
           Somos...
         </p>
@@ -182,56 +174,55 @@
           Nuestros...
         </p>
 
-        <div class="ww-inline-stats">
+        <div class="pr-inline-stats">
           <div>
-            <p class="ww-inline-stat__value">+7</p>
-            <p class="ww-inline-stat__label">Años de Experiencia</p>
+            <p class="pr-inline-stat__value">+7 años</p>
+            <p class="pr-inline-stat__label">Años de experiencia</p>
           </div>
           <div>
-            <p class="ww-inline-stat__value">Garantía Técnica</p>
-            <p class="ww-inline-stat__label">Servicios respaldados</p>
+            <p class="pr-inline-stat__value">Garantía técnica</p>
+            <p class="pr-inline-stat__label">Servicios respaldados</p>
           </div>
         </div>
 
-        <div class="ww-split__actions">
-          <%= link_to "Ver algunos de nuestros Proyectos", proyectos_path, class: "ww-btn ww-btn--primary" %>
-          <%= link_to "Conoce más de Nosotros", about_path, class: "ww-btn ww-btn--outline-light" %>
+        <div class="pr-split__actions">
+          <%= link_to "Ver proyectos ejecutados", proyectos_path, class: "pr-btn pr-btn--light" %>
+          <%= link_to "Conoce más de nosotros", about_path, class: "pr-btn pr-btn--outline-light" %>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4. METODOLOGÍA DE INGENIERÍA -->
-<section class="ww-section ww-section--alt" data-controller="reveal">
-  <div class="ww-section__inner">
-    <div class="ww-section__header--stacked">
-      <span class="ww-eyebrow ww-eyebrow--dark">03 // METODOLOGÍA DE DESPLIEGUE</span>
-      <h2 class="ww-section__title">De la inspección técnica a la operación continua</h2>
-      <p class="ww-section__lead">
+<!-- 5. Metodología secuencial -->
+<section class="pr-section pr-section--concrete">
+  <div class="pr-section__inner">
+    <div class="pr-section__header--stacked">
+      <h2 class="pr-section__title">De la inspección técnica a la operación continua</h2>
+      <p class="pr-section__lead">
         Un proceso estructurado que combina ingeniería de red, obra civil especializada y soporte post-implementación.
       </p>
     </div>
 
-    <div class="ww-hairline-grid ww-hairline-grid--3">
-      <div class="ww-step-card ww-reveal" data-reveal-target="item">
-        <span class="ww-step-card__num">01</span>
-        <h3 class="ww-step-card__title">Diagnóstico y Diseño</h3>
-        <p class="ww-step-card__text">
+    <div class="pr-grid pr-grid--3">
+      <div class="pr-step-card">
+        <span class="pr-step-card__num">1</span>
+        <h3 class="pr-step-card__title">Diagnóstico y diseño</h3>
+        <p class="pr-step-card__text">
           Levantamiento en sitio, análisis de rutas y dimensionamiento de la arquitectura de red.
         </p>
       </div>
-      <div class="ww-step-card ww-reveal" data-reveal-target="item">
-        <span class="ww-step-card__num">02</span>
-        <h3 class="ww-step-card__title">Obra Civil e Implementación</h3>
-        <p class="ww-step-card__text">
+      <div class="pr-step-card">
+        <span class="pr-step-card__num">2</span>
+        <h3 class="pr-step-card__title">Obra civil e implementación</h3>
+        <p class="pr-step-card__text">
           Ejecución, tendido y certificación de enlaces con pruebas de rendimiento.
         </p>
       </div>
-      <div class="ww-step-card ww-reveal" data-reveal-target="item">
-        <span class="ww-step-card__num">03</span>
-        <h3 class="ww-step-card__title">Monitoreo y Soporte</h3>
-        <p class="ww-step-card__text">
+      <div class="pr-step-card">
+        <span class="pr-step-card__num">3</span>
+        <h3 class="pr-step-card__title">Monitoreo y soporte</h3>
+        <p class="pr-step-card__text">
           Supervisión constante, mantenimiento preventivo y respuesta rápida ante contingencias.
         </p>
       </div>
@@ -239,21 +230,23 @@
   </div>
 </section>
 
-<!-- 5. CTA FINAL -->
-<section class="ww-cta-band">
-  <div class="ww-cta-band__inner">
+<!-- 6. Llamado final -->
+<section class="pr-cta-band">
+  <div class="pr-cta-band__inner">
     <div>
-      <span class="ww-eyebrow">04 // SIGUIENTE PASO</span>
-      <h2 class="ww-cta-band__title">¿Listo para fortalecer su infraestructura de red?</h2>
-      <p class="ww-cta-band__text">
+      <h2 class="pr-cta-band__title">¿Listo para fortalecer su infraestructura de red?</h2>
+      <p class="pr-cta-band__text">
         Conversemos sobre los requerimientos de conectividad de su empresa.
       </p>
     </div>
     <div>
-      <%= link_to contactanos_path, class: "ww-btn ww-btn--primary" do %>
-        Solicitar Evaluación Técnica
-        <span aria-hidden="true">→</span>
-      <% end %>
+      <%= link_to "Solicitar evaluación técnica", contactanos_path, class: "pr-btn pr-btn--light" %>
     </div>
   </div>
+
+  <% if current_brochure&.file&.attached? %>
+    <div class="pr-cta-band__brochure">
+      <%= render "shared/brochure_cta", variant: :dark, show_description: true %>
+    </div>
+  <% end %>
 </section>

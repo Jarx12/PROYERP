@@ -1,7 +1,7 @@
 <footer class="footer public-footer">
   <div class="footer__inner">
     <div>
-      <span class="footer__brand">PROYERE<span>CA</span></span>
+      <span class="footer__brand">PROYERECA</span>
       <p class="footer__tagline">
         Infraestructura de telecomunicaciones, fibra óptica y obras civiles diseñadas para garantizar la continuidad operativa de empresas en el oriente del país.
       </p>
@@ -19,7 +19,7 @@
     </div>
 
     <div>
-      <p class="footer__heading">Verticales B2B</p>
+      <p class="footer__heading">Verticales de servicio</p>
       <ul class="footer__list">
         <li><%= link_to "Fibra Óptica", soluciones_path %></li>
         <li><%= link_to "Radioenlaces", soluciones_path %></li>
@@ -29,19 +29,24 @@
     </div>
 
     <div>
-      <p class="footer__heading">Contacto Directo</p>
+      <p class="footer__heading">Contacto directo</p>
       <p class="footer__contact">
         <a href="mailto:gerencia@proyereca.com">gerencia@proyereca.com</a>
       </p>
       <p class="footer__contact">Maturín, Estado Monagas, Venezuela</p>
-      <p class="footer__contact" style="margin-top: 14px;">
-        <%= link_to "Acceso Intranet →", logged_in? ? dashboard_root_path : login_path %>
+      <% if current_brochure&.file&.attached? %>
+        <p class="footer__contact">
+          <%= link_to "Descargar brochure (PDF)", download_brochure_path %>
+        </p>
+      <% end %>
+      <p class="footer__contact">
+        <%= link_to "Acceso Intranet", logged_in? ? dashboard_root_path : login_path %>
       </p>
     </div>
   </div>
 
   <div class="footer__bottom">
-    <span>&copy; <%= Time.current.year %> Proyectos y Representaciones Oriente C.A. — Todos los derechos reservados.</span>
-    <span>TELECOMUNICACIONES · OBRAS CIVILES · B2B</span>
+    <span>&copy; <%= Time.current.year %> Proyectos y Representaciones Oriente C.A. Todos los derechos reservados.</span>
+    <span>Telecomunicaciones y obras civiles en Venezuela</span>
   </div>
 </footer>

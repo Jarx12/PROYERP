@@ -1,24 +1,23 @@
 <% content_for :title, "Proyectos" %>
 
-<!-- Hero público -->
+<!-- Hero -->
 <section class="pub-hero">
   <div class="pub-hero__inner">
-    <span class="ww-eyebrow">03 // PORTAFOLIO</span>
-    <h1 class="pub-hero__title">Nuestros Proyectos</h1>
+    <h1 class="pub-hero__title">Nuestros proyectos</h1>
     <p class="pub-hero__text">
       Una selección de implementaciones de infraestructura...
     </p>
   </div>
 </section>
 
-<!-- Grid de proyectos (dinámico) -->
-<section class="ww-section ww-section--light" data-controller="reveal">
-  <div class="ww-section__inner">
+<!-- Grid de proyectos -->
+<section class="pr-section pr-section--paper">
+  <div class="pr-section__inner">
 
     <% if @proyectos.any? %>
       <div class="projects-grid">
         <% @proyectos.each do |proyecto| %>
-          <article class="project-card ww-reveal" data-reveal-target="item">
+          <article class="project-card">
             <% if proyecto.cover_image.attached? %>
               <div class="project-card__media">
                 <%= image_tag rails_blob_path(proyecto.cover_image),
@@ -27,9 +26,9 @@
             <% end %>
 
             <div class="project-card__body">
-              <h3 class="project-card__title">
+              <h2 class="project-card__title">
                 <%= proyecto.name.presence || "Proyecto" %>
-              </h3>
+              </h2>
 
               <dl class="project-card__details">
                 <div class="project-card__detail">
@@ -74,14 +73,14 @@
         <% end %>
       </div>
     <% else %>
-      <div class="ww-empty-state">
-        <p class="ww-empty-state__title">
+      <div class="pr-empty-state">
+        <p class="pr-empty-state__title">
           Pronto estaremos publicando nuestros proyectos destacados
         </p>
-        <p class="ww-empty-state__text">
+        <p class="pr-empty-state__text">
           Mientras tanto, puedes contactarnos para conocer más sobre nuestro trabajo.
         </p>
-        <%= link_to "Contáctanos →", contactanos_path, class: "ww-btn ww-btn--primary" %>
+        <%= link_to "Contáctanos", contactanos_path, class: "pr-btn pr-btn--primary" %>
       </div>
     <% end %>
 
@@ -89,17 +88,16 @@
 </section>
 
 <!-- CTA final -->
-<section class="ww-cta-band">
-  <div class="ww-cta-band__inner">
+<section class="pr-cta-band">
+  <div class="pr-cta-band__inner">
     <div>
-      <span class="ww-eyebrow">NUEVA INFRAESTRUCTURA</span>
-      <h2 class="ww-cta-band__title">¿Tienes un proyecto en mente?</h2>
-      <p class="ww-cta-band__text">
+      <h2 class="pr-cta-band__title">¿Tienes un proyecto en mente?</h2>
+      <p class="pr-cta-band__text">
         Conversemos sobre cómo podemos ayudarte a garantizar la continuidad operativa de tu empresa.
       </p>
     </div>
     <div>
-      <%= link_to "Contáctanos →", contactanos_path, class: "ww-btn ww-btn--primary" %>
+      <%= link_to "Contáctanos", contactanos_path, class: "pr-btn pr-btn--light" %>
     </div>
   </div>
 </section>

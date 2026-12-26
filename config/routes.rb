@@ -25,6 +25,9 @@ Rails.application.routes.draw do
       get :download
     end
   end
+  resource :brochure, only: %i[ show create update destroy ] do
+    get :download
+  end
   resources :contact_messages, only: [ :index, :show, :create, :update, :destroy ]
   resources :transaction_categories, except: [ :index, :show ]
   resources :bank_accounts, except: [ :index, :show ]

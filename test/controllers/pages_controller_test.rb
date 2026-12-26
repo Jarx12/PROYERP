@@ -30,6 +30,22 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "footer.public-footer a[href=?]", soluciones_path, minimum: 1
   end
 
+  test "public pages render brochure links in header and footer when published" do
+    brochure = Brochure.new(title: "Brochure Corporativo")
+    brochure.file.attach(
+      io: File.open(Rails.root.join("test/fixtures/files/brochure_prueba.pdf")),
+      filename: "brochure_prueba.pdf",
+      content_type: "application/pdf"
+    )
+    brochure.save!
+
+    get root_path
+
+    assert_response :success
+    assert_select "header.public-navbar a[href=?]", brochure_path
+    assert_select "footer.public-footer a[href=?]", download_brochure_path
+  end
+
   test "ERP pages retain the ERP header layout" do
     sign_in_as users(:superuser)
 

@@ -1,9 +1,8 @@
 <% content_for :title, "Contáctanos" %>
 
-<!-- Hero público -->
+<!-- Hero -->
 <section class="pub-hero">
   <div class="pub-hero__inner">
-    <span class="ww-eyebrow">04 // CONTACTO</span>
     <h1 class="pub-hero__title">Contáctanos</h1>
     <p class="pub-hero__text">
       Cuéntanos sobre tu proyecto y un especialista se pondrá en contacto contigo en menos de 24 horas.
@@ -12,51 +11,76 @@
 </section>
 
 <!-- Grid de contacto -->
-<section class="ww-section ww-section--alt">
-  <div class="ww-section__inner">
+<section class="pr-section pr-section--concrete">
+  <div class="pr-section__inner">
     <div class="contact-grid">
 
-      <!-- Panel oscuro de información -->
-      <aside class="ww-contact-panel">
-        <span class="ww-eyebrow">CANALES DIRECTOS</span>
-        <h2 class="ww-contact-panel__title">Información de Contacto</h2>
-        <p class="ww-contact-panel__sub">
-          Atención corporativa B2B para levantamientos técnicos, cotizaciones y soporte especializado.
+      <!-- Panel de información -->
+      <aside class="pr-contact-panel">
+        <h2 class="pr-contact-panel__title">Información de contacto</h2>
+        <p class="pr-contact-panel__sub">
+          Atención corporativa para levantamientos técnicos, cotizaciones y soporte especializado.
         </p>
 
-        <div class="ww-contact-item">
-          <div class="ww-contact-item__label">Correo Electrónico</div>
-          <div class="ww-contact-item__value">
+        <div class="pr-contact-item">
+          <div class="pr-contact-item__label">Correo electrónico</div>
+          <div class="pr-contact-item__value">
             <a href="mailto:test@erp.com">test@erp.com</a>
           </div>
         </div>
 
-        <div class="ww-contact-item">
-          <div class="ww-contact-item__label">Teléfono</div>
-          <div class="ww-contact-item__value">
+        <div class="pr-contact-item">
+          <div class="pr-contact-item__label">Teléfono</div>
+          <div class="pr-contact-item__value">
             <a href="tel:+1123123123">+1 123-123-123</a>
           </div>
         </div>
 
-        <div class="ww-contact-item">
-          <div class="ww-contact-item__label">Dirección</div>
-          <div class="ww-contact-item__value">
+        <div class="pr-contact-item">
+          <div class="pr-contact-item__label">Dirección</div>
+          <div class="pr-contact-item__value">
             San Francisco
           </div>
         </div>
 
-        <div class="ww-contact-item">
-          <div class="ww-contact-item__label">Horario de Atención</div>
-          <div class="ww-contact-item__value">
-            Lunes a Viernes · 8:00 AM – 5:00 PM
+        <div class="pr-contact-item">
+          <div class="pr-contact-item__label">Horario de atención</div>
+          <div class="pr-contact-item__value">
+            Lunes a viernes de 8:00 AM a 5:00 PM
           </div>
         </div>
+
+        <% if current_brochure&.file&.attached? %>
+          <div class="pr-contact-brochure">
+            <p class="pr-contact-brochure__title"><%= current_brochure.title %></p>
+            <div class="pr-contact-brochure__actions">
+              <%= link_to brochure_path,
+                    target: "_blank",
+                    rel: "noopener",
+                    class: "pr-brochure-btn pr-brochure-btn--view" do %>
+                <svg class="pr-brochure-btn__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span>Ver brochure</span>
+              <% end %>
+              <%= link_to download_brochure_path,
+                    class: "pr-brochure-btn pr-brochure-btn--download" do %>
+                <svg class="pr-brochure-btn__icon pr-brochure-btn__icon--download" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"/>
+                  <path d="m7 10 5 5 5-5"/>
+                  <path d="M5 21h14"/>
+                </svg>
+                <span>Descargar PDF</span>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
       </aside>
 
       <!-- Formulario -->
-      <div class="ww-form-card">
-        <span class="ww-eyebrow ww-eyebrow--dark">SOLICITUD TÉCNICA</span>
-        <h2 class="ww-section__title" style="font-size: 26px; margin-bottom: 22px;">Envíanos un mensaje</h2>
+      <div class="pr-form-card">
+        <h2 class="pr-form-card__title">Envíanos un mensaje</h2>
 
         <% contact_message = @contact_message || ContactMessage.new %>
         <%= form_with(model: contact_message, url: contact_messages_path, local: true) do |f| %>
@@ -72,6 +96,7 @@
               </ul>
             </div>
           <% end %>
+
           <div class="form-row">
             <div class="form-col">
               <%= f.label :name, "Nombre completo", class: "form-label form-label--required" %>
@@ -113,7 +138,7 @@
           </div>
 
           <div class="form-actions" style="justify-content: flex-start;">
-            <%= f.submit "Enviar Mensaje", class: "ww-btn ww-btn--primary" %>
+            <%= f.submit "Enviar mensaje", class: "pr-btn pr-btn--primary" %>
           </div>
         <% end %>
       </div>

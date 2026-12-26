@@ -36,7 +36,7 @@ class ErpModule
 
     Definition.new(key: "settings", label: "Configuración", icon: "⚙️",
                    controllers: %w[ settings positions categories warehouses vehicle_categories
-                                    transaction_categories bank_accounts projects ],
+                                    transaction_categories bank_accounts projects brochures ],
                    nav_path: :settings_path, grantable: true),
 
     Definition.new(key: "users", label: "Usuarios", icon: "🔐",

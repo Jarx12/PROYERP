@@ -1,0 +1,102 @@
+<% brochure = local_assigns.fetch(:brochure, current_brochure) %>
+<% variant = local_assigns.fetch(:variant, :hero) %>
+<% show_description = local_assigns.fetch(:show_description, false) %>
+<% return unless brochure&.file&.attached? %>
+
+<% modal_title_id = "brochure-modal-title-#{variant}-#{brochure.id}" %>
+
+<div class="pr-brochure-cta<%= " pr-brochure-cta--dark" if variant == :dark %>"
+     data-controller="brochure-modal"
+     data-brochure-modal-url-value="<%= brochure_path %>"
+     data-action="keydown.esc@window->brochure-modal#close">
+  <div class="pr-brochure-cta__body">
+    <div class="pr-brochure-folio" aria-hidden="true">
+      <span class="pr-brochure-folio__sheet pr-brochure-folio__sheet--back"></span>
+      <span class="pr-brochure-folio__sheet pr-brochure-folio__sheet--mid"></span>
+      <span class="pr-brochure-folio__sheet pr-brochure-folio__sheet--front">
+        <span class="pr-brochure-folio__corner"></span>
+        <span class="pr-brochure-folio__lines"></span>
+        <span class="pr-brochure-folio__tag">PDF</span>
+      </span>
+    </div>
+
+    <div class="pr-brochure-cta__info">
+      <p class="pr-brochure-cta__title"><%= brochure.title %></p>
+      <p class="pr-brochure-cta__meta">
+        <span>Documento PDF</span>
+        <span class="pr-brochure-cta__size"><%= number_to_human_size(brochure.file_size_bytes) %></span>
+      </p>
+      <% if show_description && brochure.description.present? %>
+        <p class="pr-brochure-cta__desc"><%= brochure.description %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="pr-brochure-cta__actions">
+    <%= link_to brochure_path,
+          target: "_blank",
+          rel: "noopener",
+          class: "pr-brochure-btn pr-brochure-btn--view",
+          data: { action: "click->brochure-modal#open" } do %>
+      <svg class="pr-brochure-btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span>Ver brochure</span>
+    <% end %>
+
+    <%= link_to download_brochure_path,
+          class: "pr-brochure-btn pr-brochure-btn--download" do %>
+      <svg class="pr-brochure-btn__icon pr-brochure-btn__icon--download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/>
+        <path d="m7 10 5 5 5-5"/>
+        <path d="M5 21h14"/>
+      </svg>
+      <span>Descargar PDF</span>
+    <% end %>
+  </div>
+
+  <div class="pr-brochure-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="<%= modal_title_id %>"
+       aria-hidden="true"
+       data-brochure-modal-target="modal"
+       data-action="click->brochure-modal#backdropClick">
+    <div class="pr-brochure-modal__dialog">
+      <header class="pr-brochure-modal__header">
+        <div class="pr-brochure-modal__heading">
+          <h2 id="<%= modal_title_id %>" class="pr-brochure-modal__title"><%= brochure.title %></h2>
+          <span class="pr-brochure-modal__meta"><%= number_to_human_size(brochure.file_size_bytes) %></span>
+        </div>
+
+        <div class="pr-brochure-modal__tools">
+          <%= link_to "Abrir en pestaña nueva",
+                brochure_path,
+                target: "_blank",
+                rel: "noopener",
+                class: "pr-brochure-modal__link" %>
+          <%= link_to "Descargar PDF",
+                download_brochure_path,
+                class: "pr-brochure-modal__download" %>
+          <button type="button"
+                  class="pr-brochure-modal__close"
+                  aria-label="Cerrar vista previa"
+                  data-brochure-modal-target="closeButton"
+                  data-action="click->brochure-modal#close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="pr-brochure-modal__body">
+        <iframe class="pr-brochure-modal__frame"
+                data-brochure-modal-target="frame"
+                title="<%= brochure.title %>"></iframe>
+      </div>
+    </div>
+  </div>
+</div>

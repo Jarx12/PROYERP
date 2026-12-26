@@ -7,16 +7,14 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <% if public_layout? %>
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <% end %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <%= yield :page_styles %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="<%= public_layout? ? "public-body" : "erp-body" %>"<%= ' style="margin: 0; padding: 0; background-color: #f7fafc;"'.html_safe unless public_layout? %>>
+  <body class="<%= public_layout? ? "public-body" : "erp-body" %>">
     <% if public_layout? %>
       <%= render "layouts/public_header" %>
     <% else %>
@@ -24,18 +22,18 @@
     <% end %>
 
     <% if notice.present? %>
-      <div style="max-width: 1200px; margin: 15px auto 0 auto; padding: 12px 20px; background-color: #c6f6d5; border-left: 4px solid #38a169; color: #22543d; border-radius: 4px; font-family: Arial, sans-serif; font-size: 14px;">
+      <div class="flash-banner flash-banner--notice" role="status">
         <%= notice %>
       </div>
     <% end %>
 
     <% if alert.present? %>
-      <div style="max-width: 1200px; margin: 15px auto 0 auto; padding: 12px 20px; background-color: #fed7d7; border-left: 4px solid #e53e3e; color: #742a2a; border-radius: 4px; font-family: Arial, sans-serif; font-size: 14px;">
+      <div class="flash-banner flash-banner--alert" role="alert">
         <%= alert %>
       </div>
     <% end %>
 
-    <main class="<%= public_layout? ? "public-main" : "erp-main" %>" style="min-height: calc(100vh - 120px);">
+    <main class="<%= public_layout? ? "public-main" : "erp-main" %>">
       <%= yield %>
     </main>
 

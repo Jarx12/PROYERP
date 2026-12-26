@@ -7,7 +7,7 @@
     </div>
 
     <button type="button"
-            class="ww-nav-toggle"
+            class="pr-nav-toggle"
             aria-label="Abrir menú de navegación"
             aria-expanded="false"
             data-public-nav-target="toggle"
@@ -32,8 +32,21 @@
       <%= link_to "Contacto", contactanos_path,
             class: "navbar__link public-navbar__link#{" public-navbar__link--active" if current_page?(contactanos_path)}",
             data: { action: "click->public-nav#close" } %>
-      <%= link_to "Intranet →", logged_in? ? dashboard_root_path : login_path,
-            class: "navbar__cta public-navbar__cta" %>
+
+      <div class="public-navbar__actions">
+        <% if current_brochure&.file&.attached? %>
+          <%= link_to brochure_path,
+                target: "_blank",
+                rel: "noopener",
+                class: "public-navbar__brochure",
+                data: { action: "click->public-nav#close" } do %>
+            <span class="public-navbar__brochure-dot" aria-hidden="true"></span>
+            <span>Brochure</span>
+          <% end %>
+        <% end %>
+        <%= link_to "Intranet", logged_in? ? dashboard_root_path : login_path,
+              class: "navbar__cta public-navbar__cta" %>
+      </div>
     </nav>
   </div>
 </header>
