@@ -141,15 +141,15 @@ if (( ${#sync_paths[@]} > 0 )); then
 fi
 
 echo "==> Running deploy commands on ${DEPLOY_SERVER}:${DEPLOY_DIR}..."
-ssh "${SSH_OPTS[@]}" "$DEPLOY_SERVER" bash -lc "
-  set -euo pipefail
-  export PATH=\"\$HOME/.local/share/mise/shims:\$HOME/.local/bin:\$PATH\"
-  cd $q_dir
-  git pull --ff-only origin $q_branch
-  bundle install
-  RAILS_ENV=production bin/rails db:migrate
-  RAILS_ENV=production bin/rails assets:precompile
-  eval $q_restart
-"
+ssh "${SSH_OPTS[@]}" "$DEPLOY_SERVER" 'bash -ls' <<EOF
+set -euo pipefail
+export PATH="\$HOME/.local/share/mise/shims:\$HOME/.local/bin:\$PATH"
+cd $q_dir
+git pull --ff-only origin $q_branch
+bundle install
+RAILS_ENV=production bin/rails db:migrate
+RAILS_ENV=production bin/rails assets:precompile
+eval $q_restart
+EOF
 
 echo "==> Deploy complete."
