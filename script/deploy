@@ -88,13 +88,28 @@ else
   echo "==> Skipping git push (DEPLOY_SKIP_PUSH=1)."
 fi
 
+USE_RSYNC=0
+if [[ "$DEPLOY_SYNC_PAGES" == "1" || "$DEPLOY_SYNC_IMAGES" == "1" ]]; then
+  if command -v rsync >/dev/null 2>&1 && ssh "$DEPLOY_SERVER" 'command -v rsync >/dev/null 2>&1'; then
+    USE_RSYNC=1
+  else
+    echo "==> rsync not available on both hosts; falling back to scp."
+  fi
+fi
+
 if [[ "$DEPLOY_SYNC_PAGES" == "1" ]]; then
   shopt -s nullglob
   pages=(app/views/pages/*.html.erb)
   shopt -u nullglob
   if (( ${#pages[@]} > 0 )); then
     echo "==> Syncing gitignored public views (${#pages[@]} files)..."
-    rsync -az "${pages[@]}" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/views/pages/"
+    if [[ "$USE_RSYNC" -eq 1 ]]; then
+      rsync -az "${pages[@]}" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/views/pages/"
+    else
+      printf -v q_pages_dir '%q' "${DEPLOY_DIR}/app/views/pages"
+      ssh "$DEPLOY_SERVER" "mkdir -p $q_pages_dir"
+      scp -q "${pages[@]}" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/views/pages/"
+    fi
   else
     echo "==> No local app/views/pages/*.html.erb files found; skipping page sync."
   fi
@@ -102,7 +117,13 @@ fi
 
 if [[ "$DEPLOY_SYNC_IMAGES" == "1" && -d "app/assets/images" ]]; then
   echo "==> Syncing gitignored images..."
-  rsync -az "app/assets/images/" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/assets/images/"
+  if [[ "$USE_RSYNC" -eq 1 ]]; then
+    rsync -az "app/assets/images/" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/assets/images/"
+  else
+    printf -v q_images_dir '%q' "${DEPLOY_DIR}/app/assets/images"
+    ssh "$DEPLOY_SERVER" "mkdir -p $q_images_dir"
+    scp -qr app/assets/images/. "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/assets/images/"
+  fi
 fi
 
 echo "==> Running deploy commands on ${DEPLOY_SERVER}:${DEPLOY_DIR}..."
