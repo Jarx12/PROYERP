@@ -88,50 +88,60 @@ else
   echo "==> Skipping git push (DEPLOY_SKIP_PUSH=1)."
 fi
 
-USE_RSYNC=0
-if [[ "$DEPLOY_SYNC_PAGES" == "1" || "$DEPLOY_SYNC_IMAGES" == "1" ]]; then
-  if command -v rsync >/dev/null 2>&1 && ssh "$DEPLOY_SERVER" 'command -v rsync >/dev/null 2>&1'; then
-    USE_RSYNC=1
-  else
-    echo "==> rsync not available on both hosts; falling back to scp."
-  fi
-fi
+# Reuse a single SSH connection for all remote steps (at most one password prompt)
+CONTROL_DIR="$(mktemp -d)"
+chmod 700 "$CONTROL_DIR"
+CONTROL_PATH="${CONTROL_DIR}/ssh.sock"
+SSH_OPTS=(-o ControlMaster=auto -o "ControlPath=${CONTROL_PATH}" -o ControlPersist=60)
+printf -v q_control_path '%q' "$CONTROL_PATH"
+RSYNC_SSH="ssh -o ControlMaster=auto -o ControlPath=${q_control_path} -o ControlPersist=60"
 
+cleanup() {
+  ssh -O exit -o "ControlPath=${CONTROL_PATH}" "$DEPLOY_SERVER" >/dev/null 2>&1 || true
+  rm -rf "$CONTROL_DIR"
+}
+trap cleanup EXIT
+
+printf -v q_dir '%q' "$DEPLOY_DIR"
+printf -v q_branch '%q' "$DEPLOY_BRANCH"
+printf -v q_restart '%q' "$DEPLOY_RESTART_CMD"
+
+# Gather gitignored files/dirs to sync
+sync_paths=()
 if [[ "$DEPLOY_SYNC_PAGES" == "1" ]]; then
   shopt -s nullglob
   pages=(app/views/pages/*.html.erb)
   shopt -u nullglob
   if (( ${#pages[@]} > 0 )); then
-    echo "==> Syncing gitignored public views (${#pages[@]} files)..."
-    if [[ "$USE_RSYNC" -eq 1 ]]; then
-      rsync -az "${pages[@]}" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/views/pages/"
-    else
-      printf -v q_pages_dir '%q' "${DEPLOY_DIR}/app/views/pages"
-      ssh "$DEPLOY_SERVER" "mkdir -p $q_pages_dir"
-      scp -q "${pages[@]}" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/views/pages/"
-    fi
+    sync_paths+=("${pages[@]}")
   else
     echo "==> No local app/views/pages/*.html.erb files found; skipping page sync."
   fi
 fi
 
 if [[ "$DEPLOY_SYNC_IMAGES" == "1" && -d "app/assets/images" ]]; then
-  echo "==> Syncing gitignored images..."
-  if [[ "$USE_RSYNC" -eq 1 ]]; then
-    rsync -az "app/assets/images/" "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/assets/images/"
+  sync_paths+=("app/assets/images")
+fi
+
+if (( ${#sync_paths[@]} > 0 )); then
+  USE_RSYNC=0
+  if command -v rsync >/dev/null 2>&1 && ssh "${SSH_OPTS[@]}" "$DEPLOY_SERVER" 'command -v rsync >/dev/null 2>&1'; then
+    USE_RSYNC=1
   else
-    printf -v q_images_dir '%q' "${DEPLOY_DIR}/app/assets/images"
-    ssh "$DEPLOY_SERVER" "mkdir -p $q_images_dir"
-    scp -qr app/assets/images/. "${DEPLOY_SERVER}:${DEPLOY_DIR}/app/assets/images/"
+    echo "==> rsync not available on both hosts; transferring in one tar stream over SSH."
+  fi
+
+  if [[ "$USE_RSYNC" -eq 1 ]]; then
+    echo "==> Syncing gitignored views/images with rsync..."
+    rsync -azR -e "$RSYNC_SSH" "${sync_paths[@]}" "${DEPLOY_SERVER}:${DEPLOY_DIR}/"
+  else
+    echo "==> Syncing gitignored views/images in a single transfer..."
+    tar -cf - "${sync_paths[@]}" | ssh "${SSH_OPTS[@]}" "$DEPLOY_SERVER" "mkdir -p $q_dir && tar -xf - -C $q_dir"
   fi
 fi
 
 echo "==> Running deploy commands on ${DEPLOY_SERVER}:${DEPLOY_DIR}..."
-printf -v q_dir '%q' "$DEPLOY_DIR"
-printf -v q_branch '%q' "$DEPLOY_BRANCH"
-printf -v q_restart '%q' "$DEPLOY_RESTART_CMD"
-
-ssh "$DEPLOY_SERVER" bash -lc "
+ssh "${SSH_OPTS[@]}" "$DEPLOY_SERVER" bash -lc "
   set -euo pipefail
   export PATH=\"\$HOME/.local/share/mise/shims:\$HOME/.local/bin:\$PATH\"
   cd $q_dir

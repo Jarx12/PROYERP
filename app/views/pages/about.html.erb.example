@@ -7,6 +7,12 @@
     <p class="pub-hero__text">
       Más de 7 años construyendo infraestructura de telecomunicaciones confiable.
     </p>
+
+    <% if current_brochure&.file&.attached? %>
+      <div class="pub-hero__brochure">
+        <%= render "shared/brochure_cta", variant: :hero, show_description: true %>
+      </div>
+    <% end %>
   </div>
 </section>
 
